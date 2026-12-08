@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background-color: rgba(0 0 0 / 0.5);
+        }
+
+        button {
+            transition: all 0.3s;
+        }
+
+        div {
+            background-color: rgba(0 0 0 / 0.5);
+            position: absolute;
+            top: 10vh;
+            bottom: 10vh;
+            height: 80vh;
+            width: 90%;
+            box-shadow: 0 0 15px white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+        }
+
+        div div {
+            position: relative;
+            top: 10px;
+            display: flex;
+            flex-direction: row;
+            height: fit-content;
+            width: 80%;
+            background-color: rgba(0 0 0 / 0.5);
+        }
+
+        div div button:hover {
+            font-size: 60px;
+            margin-top: -10px;
+        }
+
+        button:hover {
+            z-index: 10;
+            box-shadow: 0 0 20px white;
+        }
+
+        div .rock-paper-scissors {
+            font-size: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .rock,
+        .paper,
+        .scissors {
+            background-color: rgba(0 0 0 / 0.5);
+            backdrop-filter: blur(3px);
+            border: 2px solid white;
+            padding: 10px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            font-size: 50px;
+        }
+
+        .rock {
+            margin-right: -20px;
+        }
+
+        .scissors {
+            margin-left: -20px;
+        }
+
+        .paper {
+            z-index: 1;
+        }
+
+        div .result-desc, 
+        .background-after-you-win,
+        .background-after-you-lose {
+            position: relative;
+            background-color: rgba(0 0 0 / 0);
+            height: fit-content;
+            width: fit-content;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+        
+        div .background-after-you-win {
+            box-shadow: 0 0 30px green;
+            background-color: green;
+        }
+
+        div .background-after-you-lose {
+            background-color: red;
+        }
+
+        div .viewScore {
+            padding: 15px;
+            border-radius: 15px;
+            color: black;
+            background-color: rgba(200 200 200 / 0.5);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .submit-button {
+            margin-top: 10px;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 1000px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <p class="rock-paper-scissors">Rock Paper Scissors</p>
+        <div>
+            <button class="rock" onclick="console.log(ComHumGuess('✊'))">✊</button>
+            <button class="paper" onclick="console.log(ComHumGuess('✋'))">✋</button>
+            <button class="scissors" onclick="console.log(ComHumGuess('✌'))">✌</button>
+        </div>
+        <p class="result-desc"></p>
+        <p class="viewScore">Wins: 0, Losses: 0</p>
+        <button class="submit-button" onclick="resetScore()">Reset Score</button>
+    </div>
+
+    <script>
+        let Score = JSON.parse(localStorage.getItem('score')) || {
+            wins: 0,
+            losses: 0
+        };
+        let viewScore = document.querySelector('.viewScore');
+        let textDesc = document.querySelector('.result-desc');
+        let result = '';
+        viewScore.innerHTML = `Wins: ${Score.wins}, Losses: ${Score.losses}`
+        console.log(Score);
+
+        function ComHumGuess(human_guess) {
+            let random = Math.random();
+            if (random < 1/3) {
+                computermove = '✊'
+            } else if (random < 2/3) {
+                computermove = '✋'
+            } else {
+                computermove = '✌';
+            }
+            if (computermove === human_guess) {
+                result = 'You win';
+            } else {
+                result = 'You lose';
+            }
+
+            if (result === 'You win') {
+                Score.wins += 1;
+                textDesc.classList = 'background-after-you-win'
+            } else if (result === 'You lose') {
+                Score.losses += 1;
+                textDesc.classList = 'background-after-you-lose'
+            } else {
+                alert('Not yet started the Game');
+            }
+
+            textDesc.innerHTML = `${result} You pick ${human_guess}, Computer picked ${computermove}.`;
+            viewScore.innerHTML = `Wins: ${Score.wins}, Losses: ${Score.losses}`
+
+            localStorage.setItem('score', JSON.stringify(Score));
+            return computermove;
+        }
+
+
+        function resetScore() {
+            Score.wins = 0;
+            Score.losses = 0;
+            textDesc.innerHTML = `Score was reset\nWin: ${Score.wins}, lose: ${Score.losses}`;
+            viewScore.innerHTML = `Wins: ${Score.wins}, Losses: ${Score.losses}`
+            localStorage.removeItem('score', JSON.stringify(Score));
+        }
+    </script>
+</body>
+</html>
